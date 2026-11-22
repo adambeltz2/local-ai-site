@@ -2,6 +2,12 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.19.2 (2026-11-22)
+- Refresh. No models added or removed; no recommendation changed (before/after snapshots of every machine and task match).
+- benchlm.ai ranking of Nov 21 replaces Nov 13: Flash Next 60.4 (was 54.06), Qwen3.8 27B 54.1, Bonsai 2 27B 45.8 (was 51.66, gap to Qwen3.8 27B widening), Ornith 1.5 9B 35.6 (was 32.5), gpt-oss 120B 37.3 (was 31.93), gpt-oss 20B 30.2, Gemma 4 12B 27 (was 34.11). Notes updated; these are third-party aggregate scores that swing between runs.
+- Ollama v0.40.17 (Nov 21) checked. It adds Inkling 2 Mini (Thinking Machines Lab, 26.4B total / 3.4B active, about 20 GB), but only for Apple silicon with 32 GB or more, so it fits none of the listed machines through Ollama. Not added; revisit when Ollama supports PCs and an independent benchmark exists. Its coding scores are the maker's own.
+- No changes found to the cheat sheet's commands.
+
 ## 1.19.1 (2026-11-21)
 - Measured speed for the Custom Build Desktop running gpt-oss:20b: 34.54 tokens/s (649-token answer, 34%/66% CPU/GPU, context 4096). The page estimated about 21. Recorded as `measured` (34.5) and in `calibration.md`.
 - With the Acer's measurement (20.87 vs 9.1), both machines run this partly-on-CPU model faster than the formula says. The formula is unchanged; a proposed adjustment is waiting for approval.
