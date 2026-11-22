@@ -2,6 +2,10 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.19.1 (2026-11-21)
+- Measured speed for the Custom Build Desktop running gpt-oss:20b: 34.54 tokens/s (649-token answer, 34%/66% CPU/GPU, context 4096). The page estimated about 21. Recorded as `measured` (34.5) and in `calibration.md`.
+- With the Acer's measurement (20.87 vs 9.1), both machines run this partly-on-CPU model faster than the formula says. The formula is unchanged; a proposed adjustment is waiting for approval.
+
 ## 1.19.0 (2026-11-14)
 - New "Ollama cheat sheet (add, remove, update, check)" section, from `ollama.json`: pull, run, launch, ls, ps, show, stop, rm, cp, updating Ollama and models, create, environment variables (context length, keep alive, host, model folder) and how to set them on each OS, logs, speed and disk checks. Each row says whether it comes from Ollama's own docs or a third-party guide, with a link. The build checks every row has a source.
 - Third-party only (not on Ollama's CLI page): `ollama show`, `ollama cp`, `--verbose`, updating a model by pulling it again, disk-use commands. The official CLI page also does not say how to update Ollama or models; the FAQ covers updating Ollama.

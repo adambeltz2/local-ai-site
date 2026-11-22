@@ -34,7 +34,8 @@
     "unified_memory": false,
     "storage_total_gb": 1863,
     "storage_used_gb": 1465,
-    "notes": "Motherboard: TRX40 Designare. RAM reports 2133 MT/s. The 68 GB/s figure assumes all 4 memory channels are populated at that speed, and the GPU figure assumes a 352-bit bus at 14 Gbps. Both are approximate and should be verified. If 2133 MT/s is the default speed rather than the rated speed, enabling XMP/DOCP in the BIOS would raise CPU-offload speeds."
+    "notes": "Motherboard: TRX40 Designare. RAM reports 2133 MT/s. The 68 GB/s figure assumes all 4 memory channels are populated at that speed, and the GPU figure assumes a 352-bit bus at 14 Gbps. Both are approximate and should be verified. If 2133 MT/s is the default speed rather than the rated speed, enabling XMP/DOCP in the BIOS would raise CPU-offload speeds.",
+    "measured": {"gpt-oss:20b": 34.5}
   },
   {
     "id": "beelink-s12-pro",
