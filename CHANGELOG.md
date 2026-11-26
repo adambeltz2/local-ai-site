@@ -2,6 +2,13 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.21.0 (2026-11-26)
+- Refresh. Added Laguna S 2.1 118B-A8B (poolside; tools and thinking; Ollama page lists OpenMDW-1.1 and a 96 GB default file, the readme says 75 GB). Of your machines only the Custom Build Desktop (128 GB RAM) could hold it; speed there is unmeasured. Listed but not ranked, so no recommendation changed.
+- benchlm.ai Nov 23 ranking replaces Nov 21: Flash Next 60.5 (was 60.4), others unchanged for models listed here (Inkling 2 Mini 56, Qwen3.8 27B 54.1, Bonsai 2 27B 45.8, gpt-oss 120B 37.3, Ornith 9B 35.6, gpt-oss 20B 30.2, Gemma 4 12B 27).
+- Ollama: v0.40.18 (Nov 24) is still the newest release found; no changes to the cheat sheet's commands.
+- Candidates seen but not added: Muse Glimmer 30B (Meta, Apache 2.0, dense; Ollama support was only promised, no Ollama page read), Nemotron 3.5 Super VL 120B (no Ollama page read). Both need an Ollama tag and a read of its page first.
+- Model count 64 to 65.
+
 ## 1.20.0 (2026-11-26)
 - Added Inkling 2 Mini (Thinking Machines Lab, 26.4B total, about 5.4B effective per token, about 20 GB, 1M context). Ollama v0.40.18 (Nov 24) runs it on Windows and Linux; v0.40.17 had Apple silicon only. Ollama says it fits 32 GB of unified memory or VRAM or more, so of your machines only the Custom Build Desktop (11 GB VRAM + 128 GB RAM, split between GPU and CPU) could run it, and its speed there is unmeasured. The 24 GB MacBook Air and 16 GB Acer are below Ollama's floor.
 - It is listed but not ranked: no task's `ranked` list changed, so no recommendation changed. Proposed for approval after a measurement on the desktop (coding agent first). Benchmark scores are the maker's own; benchlm.ai's Nov 21 ranking has it third of 36.

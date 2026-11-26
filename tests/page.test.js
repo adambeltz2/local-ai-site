@@ -15,7 +15,7 @@ const rows = () => [...d.querySelectorAll("#body tr")];
 
 ok(errs.length === 0, "no script errors on load");
 ok(d.querySelectorAll("#tasks .chip").length === 8, "8 task buttons");
-ok(rows().length === 64, "matrix has 64 models, got " + rows().length);
+ok(rows().length === 65, "matrix has 65 models, got " + rows().length);
 ok(d.querySelector('#tasks [aria-pressed="true"]') !== null, "one task is selected by default");
 
 // ---- Nitro laptop
@@ -66,7 +66,7 @@ task("docs-qa");
 ok(cmds().includes("ollama pull qwen3-embedding:0.6b"), "Beelink docs task still adds the embedding model");
 const badges = [...d.querySelectorAll("#body .badge")].map(b => b.textContent);
 ok(!badges.includes("CPU offload") && !badges.includes("GPU") && !badges.includes("GPU (tight)"), "Beelink matrix only shows CPU only / Too large: " + [...new Set(badges)].join(","));
-ok(rows().length === 64, "matrix still has all 64 rows on the Beelink");
+ok(rows().length === 65, "matrix still has all 65 rows on the Beelink");
 
 
 // ---- ZimaBlade (weak CPU-only, os_reserve_gb = 2)
@@ -113,7 +113,7 @@ for (const t of d.querySelectorAll("#tasks .chip")) {
   ok(!r.querySelector(".rec") && /Ollama/.test(r.textContent) && /512 MB/.test(r.textContent) && cmds().length === 0, "Pi / " + t.getAttribute("data-task") + ": explains it cannot run Ollama and gives no run steps");
 }
 ok(/Raspberry Pi Model B/.test(d.getElementById("specs").textContent) || /0\.5 GB RAM/.test(d.getElementById("specs").textContent), "Pi specs line shown: " + d.getElementById("specs").textContent);
-ok(rows().length === 64, "matrix still renders on the Pi");
+ok(rows().length === 65, "matrix still renders on the Pi");
 ok(zrow("Qwen3 8B").querySelector(".badge").textContent === "Too large", "Pi: an 8B model is too large for 512 MB");
 machine("acer-nitro-laptop"); task("chat-writing");
 ok(!!d.querySelector("#result .rec"), "switching back to a normal machine restores recommendations");

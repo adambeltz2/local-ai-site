@@ -88,7 +88,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // ---- remote data
   const dataObj = JSON.parse(fs.readFileSync(require("path").join(__dirname, "..") + "/data.json", "utf8"));
-  ok(dataObj.schema === 1 && dataObj.data.models.length === 64 && dataObj.version === require("fs").readFileSync(require("path").join(__dirname, "..", "VERSION"), "utf8").trim(), "data.json bundle is well formed");
+  ok(dataObj.schema === 1 && dataObj.data.models.length === 65 && dataObj.version === require("fs").readFileSync(require("path").join(__dirname, "..", "VERSION"), "utf8").trim(), "data.json bundle is well formed");
   const newer = JSON.parse(JSON.stringify(dataObj)); newer.data.updated = "2099-01-01"; newer.data.models[0].name = "REMOTE MODEL NAME";
   t = make({ fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve(newer) }) });
   await sleep(52);
@@ -98,9 +98,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   ok(!/SHOULD NOT SHOW/.test(t.d.getElementById("body").textContent), "remote data that is not newer is ignored");
   const broken = JSON.parse(JSON.stringify(newer)); broken.tasks.tasks[0].ranked[0].id = "does-not-exist";
   t = make({ fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve(broken) }) }); await sleep(52);
-  ok(!/newer data loaded/.test(t.d.getElementById("sub").textContent) && t.d.querySelectorAll("#body tr").length === 64, "inconsistent remote data is rejected");
+  ok(!/newer data loaded/.test(t.d.getElementById("sub").textContent) && t.d.querySelectorAll("#body tr").length === 65, "inconsistent remote data is rejected");
   t = make({ fetch: () => Promise.reject(new Error("offline")) }); await sleep(52);
-  ok(t.d.querySelectorAll("#body tr").length === 64 && t.errs.length === 0, "page works when the remote fetch fails");
+  ok(t.d.querySelectorAll("#body tr").length === 65 && t.errs.length === 0, "page works when the remote fetch fails");
   t = make({ fetch: () => Promise.resolve({ ok: false }) }); await sleep(52);
   ok(t.d.querySelectorAll("#tasks .chip").length === 8, "page works when the repo is private (404)");
   const evil = JSON.parse(JSON.stringify(newer)); evil.data.sources[Object.keys(evil.data.sources)[0]].url = "javascript:alert(1)";
