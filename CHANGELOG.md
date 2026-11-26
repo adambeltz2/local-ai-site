@@ -2,6 +2,12 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.20.0 (2026-11-26)
+- Added Inkling 2 Mini (Thinking Machines Lab, 26.4B total, about 5.4B effective per token, about 20 GB, 1M context). Ollama v0.40.18 (Nov 24) runs it on Windows and Linux; v0.40.17 had Apple silicon only. Ollama says it fits 32 GB of unified memory or VRAM or more, so of your machines only the Custom Build Desktop (11 GB VRAM + 128 GB RAM, split between GPU and CPU) could run it, and its speed there is unmeasured. The 24 GB MacBook Air and 16 GB Acer are below Ollama's floor.
+- It is listed but not ranked: no task's `ranked` list changed, so no recommendation changed. Proposed for approval after a measurement on the desktop (coding agent first). Benchmark scores are the maker's own; benchlm.ai's Nov 21 ranking has it third of 36.
+- License is shown as unconfirmed (Apache 2.0 plus an acceptable-use policy per articles; Ollama's page does not state one and no maker page was read). Release date likewise.
+- Model count 63 to 64; tests updated.
+
 ## 1.19.2 (2026-11-22)
 - Refresh. No models added or removed; no recommendation changed (before/after snapshots of every machine and task match).
 - benchlm.ai ranking of Nov 21 replaces Nov 13: Flash Next 60.4 (was 54.06), Qwen3.8 27B 54.1, Bonsai 2 27B 45.8 (was 51.66, gap to Qwen3.8 27B widening), Ornith 1.5 9B 35.6 (was 32.5), gpt-oss 120B 37.3 (was 31.93), gpt-oss 20B 30.2, Gemma 4 12B 27 (was 34.11). Notes updated; these are third-party aggregate scores that swing between runs.
