@@ -2,6 +2,14 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.21.1 (2026-12-03)
+- Refresh. No models added or removed; no recommendation changed (no ranked list was touched).
+- benchlm.ai ranking of Dec 3 replaces Nov 23: Flash Next 60.3, Inkling 2 Mini 55.4, Qwen3.8 27B 53.6, Bonsai 2 27B 45.6, Laguna S 2.1 42.7, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.6, Gemma 4 12B 27.3. Every tracked model dipped slightly and the order is unchanged. MiMo V2.6 9B is still unranked there.
+- Ollama v0.40.20 (Nov 28) is the newest release found. v0.40.19 and v0.40.20 are speed and memory fixes (Inkling 2 Mini, Apple MLX, llama-server updates). No new library models and no CLI, install or environment changes, so the cheat sheet is unchanged.
+- Amazon Ergo (released Dec 1; 1.1T total, 55B active, 626 GB at its smallest) not added: no Ollama tag, and no machine here can hold it.
+- Still not added, pending an Ollama page: Muse Glimmer 30B, Nemotron 3.5 Super VL 120B.
+- No Ollama page could be read for any new model this time (only releases and rankings), so new Ollama-only releases after Nov 28 could be missed.
+
 ## 1.21.0 (2026-11-26)
 - Refresh. Added Laguna S 2.1 118B-A8B (poolside; tools and thinking; Ollama page lists OpenMDW-1.1 and a 96 GB default file, the readme says 75 GB). Of your machines only the Custom Build Desktop (128 GB RAM) could hold it; speed there is unmeasured. Listed but not ranked, so no recommendation changed.
 - benchlm.ai Nov 23 ranking replaces Nov 21: Flash Next 60.5 (was 60.4), others unchanged for models listed here (Inkling 2 Mini 56, Qwen3.8 27B 54.1, Bonsai 2 27B 45.8, gpt-oss 120B 37.3, Ornith 9B 35.6, gpt-oss 20B 30.2, Gemma 4 12B 27).
