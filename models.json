@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "about": "Hand-editable seed data. size_gb = Q4 weights download; mem_gb = approx. memory footprint at ~8K context when a source gave one (otherwise estimated from size_gb in the page). lic_verified=false means the license is from general knowledge, not a fetched source. rel_ok=true means the release date was confirmed from a fetched source this session; otherwise it is from general knowledge and may be off by a few weeks. Single-source rows are noted: check the model card before relying on them.",
   "log_note": "The page was first published on 2026-10-24 with 38 models; changes after that are listed here. Dates are the day the change was made on this page, not the model's release date.",
   "baseline": ["phi4-mini", "gemma4-e2b", "gemma4-e4b", "gemma3-4b", "gemma3-12b", "qwen3-8b", "qwen35-9b", "llama31-8b", "mistral-7b", "granite4-3b", "granite42-8b", "bonsai2-9b", "deepseek-r1-8b", "deepseek-r1-14b", "phi4-14b", "magistral-24b", "gpt-oss-20b", "mistral-small32-24b", "qwen25-coder-7b", "qwen25-coder-14b", "deepseek-coder-v2-16b", "codestral-22b", "devstral-24b", "qwen3-vl-2b", "qwen3-vl-8b", "phi4-multimodal", "smolvlm2-2b", "paddleocr-vl", "all-minilm", "nomic-embed-text", "granite-embed-278m", "mxbai-embed-large", "bge-m3", "arctic-embed2", "qwen3-embed-0.6b", "embeddinggemma-2", "qwen3-embed-4b", "qwen3-embed-8b"],
@@ -69,7 +69,7 @@
     "morph-oct": {"title": "Best Ollama Models 2026 (October update) - morphllm.com", "url": "https://www.morphllm.com/best-ollama-models", "checked": "2026-10-24"},
     "continue-autocomplete": {"title": "Continue docs: autocomplete models", "url": "https://docs.continue.dev/customize/deep-dives/autocomplete", "checked": "2026-10-24"},
     "localaimaster-fim": {"title": "Best local autocomplete models - localaimaster.com", "url": "https://localaimaster.com/blog/best-local-autocomplete-models", "checked": "2026-10-24"},
-    "ollama-releases": {"title": "Ollama release notes (through v0.40.20, Nov 28) - Releasebot", "url": "https://releasebot.io/updates/ollama", "checked": "2026-12-03"},
+    "ollama-releases": {"title": "Ollama release notes (through v0.40.20, Dec 3) - Releasebot", "url": "https://releasebot.io/updates/ollama", "checked": "2026-12-04"},
     "gradium-phonon": {"title": "Gradium releases Phonon - Gradium", "url": "https://gradium.ai/blog/gradium-releases-phonon", "checked": "2026-10-26"},
     "ollama-granite-speech": {"title": "gabegoodhart/granite4.1-speech - Ollama (community upload)", "url": "https://ollama.com/gabegoodhart/granite4.1-speech", "checked": "2026-10-26"},
     "gemma-audio": {"title": "Gemma audio understanding - Google AI for Developers", "url": "https://ai.google.dev/gemma/docs/capabilities/audio", "checked": "2026-10-26"},

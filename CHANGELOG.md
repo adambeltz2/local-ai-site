@@ -2,6 +2,12 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.21.2 (2026-12-04)
+- Mid-week check. No models added or removed; no recommendation changed.
+- Ollama v0.40.20 was finalized on Dec 3 (release candidates Dec 2 and 3). Per Releasebot: new library models MedGemma 2 (Google, health) and Molmo 3 (Ai2, vision-language, 4B and 8B; Apple silicon only for now, so your MacBook Air could run it). `ollama launch claude` now fixes local model context limits, and `ollama show` can list more than one license. No install or environment-variable changes, so the cheat sheet is unchanged.
+- Not added: Molmo 3 and MedGemma 2. Their Ollama pages could not be read (license, size, context unconfirmed), and MedGemma 2 would need a new health category, which needs your approval. Revisit once a page can be read.
+- benchlm.ai Dec 3 (unchanged from yesterday's refresh) also places Nemotron 3.5 Super VL 120B at 45.6 and Muse Glimmer 30B at 45.2; neither is added (no Ollama page read).
+
 ## 1.21.1 (2026-12-03)
 - Refresh. No models added or removed; no recommendation changed (no ranked list was touched).
 - benchlm.ai ranking of Dec 3 replaces Nov 23: Flash Next 60.3, Inkling 2 Mini 55.4, Qwen3.8 27B 53.6, Bonsai 2 27B 45.6, Laguna S 2.1 42.7, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.6, Gemma 4 12B 27.3. Every tracked model dipped slightly and the order is unchanged. MiMo V2.6 9B is still unranked there.
