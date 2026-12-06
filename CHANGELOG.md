@@ -2,6 +2,10 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.21.3 (2026-12-06)
+- Added the 16-inch 2019 MacBook Pro (6-core Intel Core i7, 16 GB DDR4-2667, Intel UHD 630, macOS Tahoe 26.7.3; reinstalled Dec 5, previously ran Omarchy) as a machine. Ollama's macOS page says Intel Macs run CPU only, so it is treated like the Beelink: models run on the CPU, with an estimated 42.7 GB/s of memory bandwidth (dual-channel DDR4-2667, unverified). The page's picks for it are small models (Phi-4-mini for chat and reasoning, Qwen2.5-Coder 7B for code at about 5 tok/s estimated, Granite 4 3B for agents); gpt-oss 20B does not fit in its usable memory. Estimates only; no measurement yet.
+- Machine count 7 to 8; tests updated. No model changes.
+
 ## 1.21.2 (2026-12-04)
 - Mid-week check. No models added or removed; no recommendation changed.
 - Ollama v0.40.20 was finalized on Dec 3 (release candidates Dec 2 and 3). Per Releasebot: new library models MedGemma 2 (Google, health) and Molmo 3 (Ai2, vision-language, 4B and 8B; Apple silicon only for now, so your MacBook Air could run it). `ollama launch claude` now fixes local model context limits, and `ollama show` can list more than one license. No install or environment-variable changes, so the cheat sheet is unchanged.

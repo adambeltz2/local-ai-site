@@ -66,6 +66,20 @@
     "notes": "No usable GPU, so models run on the CPU. One SODIMM slot with DDR3L-1333 gives roughly 10.7 GB/s (single channel, approximate: verify). Only 2 cores, and as far as I know this CPU lacks the AVX instructions llama.cpp uses for speed, so real speeds will likely be lower than the estimates. Assumes a lightweight Linux install, so 2 GB is kept free for the OS."
   },
   {
+      "id": "macbook-pro-2019-intel",
+      "os_family": "mac",
+      "name": "MacBook Pro 16-inch (2019, Intel)",
+      "os": "macOS Tahoe 26.7.3",
+      "cpu": "Intel Core i7 (6-core, 2.6 GHz)",
+      "ram_gb": 16,
+      "ram_bandwidth_gbps": 42.7,
+      "gpu": "Intel UHD Graphics 630 (integrated, shares system RAM)",
+      "vram_gb": 0,
+      "gpu_vendor": "intel",
+      "unified_memory": false,
+      "notes": "From the About This Mac screen: 6-core 2.6 GHz Core i7, 16 GB 2667 MHz DDR4, Intel UHD Graphics 630, macOS Tahoe 26.7.3 (macOS was reinstalled on Dec 5, 2026; it previously ran Omarchy Linux). Ollama's macOS page says Intel Macs run CPU only, with no GPU acceleration, so models run on the CPU. The 42.7 GB/s figure assumes dual-channel DDR4-2667 and should be verified. Intel Macs also lack the speedups Apple silicon has, so real speeds will likely be lower than the estimates. This model of MacBook Pro normally also has an AMD Radeon graphics chip, but the About screen showed only the Intel one; Ollama does not use it either way, so it is not counted. Fan noise and heat under long runs are likely."
+  },
+  {
     "id": "macbook-air-m2",
     "os_family": "mac",
     "name": "MacBook Air M2 (24 GB)",

@@ -48,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   t = make({ storage: { "localai.machines.v1": JSON.stringify([saved[0], { id: "evil", name: "x", cpu: "y", ram_gb: -5, ram_bandwidth_gbps: 1 }]) } });
   ok([...t.d.getElementById("machine").options].filter(o => /\(mine\)/.test(o.textContent)).length === 1, "saved machines load on start; invalid stored entries are ignored");
   t = make({ storage: { "localai.machines.v1": "{not json" } });
-  ok(t.errs.length === 0 && t.d.querySelectorAll("#machine option").length === 7, "corrupt storage does not break the page");
+  ok(t.errs.length === 0 && t.d.querySelectorAll("#machine option").length === 8, "corrupt storage does not break the page");
   t.d.getElementById("m-json").value = JSON.stringify([{ id: "imp1", name: "Imported", cpu: "c", ram_gb: 8, ram_bandwidth_gbps: 20, vram_gb: 0, os_family: "linux" }, { id: "bad" }]);
   t.click(t.d.getElementById("m-import"));
   ok(/Imported 1 machine/.test(t.d.getElementById("m-status").textContent) && /skipped 1/.test(t.d.getElementById("m-status").textContent), "import adds valid machines and skips invalid ones");
