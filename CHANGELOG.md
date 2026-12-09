@@ -2,6 +2,12 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.22.0 (2026-12-08)
+- Refresh. Added Qwen4 35B-A3B (Alibaba, Dec 4; Apache 2.0 per articles; about 3.8B active; 37 GB GGUF tag for PCs, 35 GB NVFP4 default for Apple silicon; needs Ollama v0.40.21+). Of your machines only the Custom Build Desktop can hold it; speed there is unmeasured. Listed but not ranked, so no recommendation changed. Proposed for the coding-agent ranking after a measurement. License and release date flagged unconfirmed (Ollama's page not read).
+- Ollama v0.40.21 (Dec 4) adds Qwen4; v0.40.22-rc0 (Dec 5) speeds Inkling 2 Mini on Metal and improves Qwen4 reasoning options. No CLI, install or environment changes, so the cheat sheet is unchanged.
+- benchlm.ai Dec 6: Flash Next 60.3, Inkling 2 Mini 55.9, Qwen3.8 27B 53.6, Bonsai 2 27B 45.6, Laguna S 2.1 42.7, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.4, Gemma 4 12B 27.3. Qwen4 appears on that list but its score was not read.
+- Model count 65 to 66; tests updated.
+
 ## 1.21.3 (2026-12-06)
 - Added the 16-inch 2019 MacBook Pro (6-core Intel Core i7, 16 GB DDR4-2667, Intel UHD 630, macOS Tahoe 26.7.3; reinstalled Dec 5, previously ran Omarchy) as a machine. Ollama's macOS page says Intel Macs run CPU only, so it is treated like the Beelink: models run on the CPU, with an estimated 42.7 GB/s of memory bandwidth (dual-channel DDR4-2667, unverified). The page's picks for it are small models (Phi-4-mini for chat and reasoning, Qwen2.5-Coder 7B for code at about 5 tok/s estimated, Granite 4 3B for agents); gpt-oss 20B does not fit in its usable memory. Estimates only; no measurement yet.
 - Machine count 7 to 8; tests updated. No model changes.
