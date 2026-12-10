@@ -2,6 +2,12 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.22.1 (2026-12-10)
+- Refresh. No models added or removed; no recommendation changed.
+- benchlm.ai (read Dec 10) now scores Qwen4 35B-A3B at 52.4, below Qwen3.8 27B (53.7) and Inkling 2 Mini (56.4). Alibaba's own coding table had it well ahead of Qwen3.8 27B, so the desktop measurement matters before ranking it. Others: Flash Next 59.7, Bonsai 2 27B 45.7, Laguna S 2.1 42.8, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.6. The page's date stamp was not shown this time.
+- Ollama: newest release is still v0.40.22 (Dec 5); nothing new, so the cheat sheet is unchanged.
+- Qwen-SVG (Qwen, Dec 10 announcement on X): a research approach that writes images, text and audio as code. No downloadable model, Ollama tag or license was found, so it is not added.
+
 ## 1.22.0 (2026-12-08)
 - Refresh. Added Qwen4 35B-A3B (Alibaba, Dec 4; Apache 2.0 per articles; about 3.8B active; 37 GB GGUF tag for PCs, 35 GB NVFP4 default for Apple silicon; needs Ollama v0.40.21+). Of your machines only the Custom Build Desktop can hold it; speed there is unmeasured. Listed but not ranked, so no recommendation changed. Proposed for the coding-agent ranking after a measurement. License and release date flagged unconfirmed (Ollama's page not read).
 - Ollama v0.40.21 (Dec 4) adds Qwen4; v0.40.22-rc0 (Dec 5) speeds Inkling 2 Mini on Metal and improves Qwen4 reasoning options. No CLI, install or environment changes, so the cheat sheet is unchanged.
