@@ -2,6 +2,13 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.23.0 (2026-12-16)
+- Refresh. Added Nemotron 3.5 Bolt 74B-A9B (NVIDIA; Ollama page lists OpenMDW-1.1, a 22 GB IQ2_XXS file plus about 3 GB of vision and draft files, no Apple silicon support). Of your machines only the Custom Build Desktop can hold it; speed unmeasured, and a 2-bit file loses quality. Listed but not ranked, so no recommendation changed.
+- benchlm.ai Dec 15: Qwen4 35B-A3B is now 57.7 (third of 37), up from 52.4 on Dec 10, so its score is still settling. Others: Flash Next 59.7, Inkling 2 Mini 56.3, Qwen3.8 27B 53.6, Bonsai 2 27B 45.7, Bolt 74B 43.2, Laguna S 2.1 42.8, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.6.
+- Ollama v0.40.23-rc0 (Dec 14) adds Nemotron Bolt and Inkling 2 Small (594B, too big for any machine here) and faster MLX for Qwen4 and Qwen3.8 Flash. No CLI, install or environment changes, so the cheat sheet is unchanged.
+- DeepSeek V4.1 Flash 1214 (Dec 14; 763B, MIT) is on Ollama but Ollama recommends a 512 GB Mac Studio for local use; no machine here can hold it, so it is not added. It is also available through Ollama Cloud.
+- Model count 66 to 67; tests updated.
+
 ## 1.22.1 (2026-12-10)
 - Refresh. No models added or removed; no recommendation changed.
 - benchlm.ai (read Dec 10) now scores Qwen4 35B-A3B at 52.4, below Qwen3.8 27B (53.7) and Inkling 2 Mini (56.4). Alibaba's own coding table had it well ahead of Qwen3.8 27B, so the desktop measurement matters before ranking it. Others: Flash Next 59.7, Bonsai 2 27B 45.7, Laguna S 2.1 42.8, gpt-oss 120B 36.8, Ornith 9B 35.5, gpt-oss 20B 29.6. The page's date stamp was not shown this time.
