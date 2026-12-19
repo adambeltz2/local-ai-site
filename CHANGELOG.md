@@ -2,6 +2,9 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.24.1 (2026-12-19)
+- Measured gpt-oss 20B on the MacBook Air M2: 20.8 tokens/s (second-run rule: the model was already loaded; 1,671 tokens; `ollama ps` showed 12 GB, 100% GPU, context 65536). The page's estimate was 12.5, about 1.7 times too low, so the page now shows 20.8 (measured) for that machine and model. That makes three machines in a row (Acer 2.3x, desktop 1.6x, M2 1.7x) where the MoE estimate is too low. The speed formula is not changed: a `MOE_EFF` raise from 0.5 to about 0.85 is proposed in `calibration.md` and waits for approval. No recommendation changed.
+
 ## 1.24.0 (2026-12-19)
 - Refresh. Added Muse Glimmer 30B (Meta, dense, Apache 2.0 per Ollama's page; the 30b tag is an 18 GB Q4_K_M file plus a 1.4 GB image projector, with tools, vision and thinking). Listed but not ranked, so no recommendation changed. Unverified: Ollama's page gives no version number, so I could not tell whether its tag is the August release or the Dec 18 "Glimmer 1.5" that some write-ups describe; its page gave no context length (LM Studio's says 131K); and one write-up says NVIDIA/AMD support needs Ollama 0.40.25, still a pre-release on Dec 19.
 - benchlm.ai Dec 19: Ornith 1.5 397B 63 (too big), Flash Next 60, Qwen4 35B-A3B 57.7 (unchanged from Dec 15), Inkling 2 Mini 56.2, Qwen3.8 27B 53.6, Bonsai 2 27B 45.6, Muse Glimmer 30B 45.2, Bolt 74B 43.2. DeepSeek V4.1 Flash 1214 is 78.7 but cloud-only on Ollama.

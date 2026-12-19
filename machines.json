@@ -92,7 +92,8 @@
     "gpu_vendor": "apple",
     "unified_memory": true,
     "storage_total_gb": 512,
-    "notes": "CPU and GPU share the 24 GB of unified memory. The 100 GB/s figure is Apple's published M2 memory bandwidth (verify). The page lets the GPU use about 70% of RAM because macOS limits GPU memory by default; that limit can be raised in system settings, but leave room for macOS. Fanless design, so long runs may throttle."
+    "notes": "CPU and GPU share the 24 GB of unified memory. The 100 GB/s figure is Apple's published M2 memory bandwidth (verify). The page lets the GPU use about 70% of RAM because macOS limits GPU memory by default; that limit can be raised in system settings, but leave room for macOS. Fanless design, so long runs may throttle.",
+    "measured": {"gpt-oss:20b": 20.8}
   },
   {
     "id": "raspberry-pi-model-b",
