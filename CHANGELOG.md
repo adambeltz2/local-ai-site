@@ -2,6 +2,10 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.24.2 (2026-12-19)
+- Measured Qwen3.5 9B on the MacBook Air M2: 19.9 tokens/s (two runs, 19.94 and 19.86; 100% GPU; Ollama's mlx runner). Page estimate was 9.1, about 2.2 times too low, and this is a dense model, so the underestimate is not only a mixture-of-experts effect. Ollama's default Mac tag is 7.6 GB (the page lists the 6.6 GB PC file), and 19.9 tok/s at that size exceeds the M2's 100 GB/s, so the mlx runner likely uses a speed-up the formula does not model. Four measurements on three machines are now all 1.6 to 2.3 times above the estimate. The formula is still not changed; the Mac-vs-PC question needs a dense measurement on a PC first. No recommendation changed.
+- Added a note to Qwen3.5 9B: a 200-word question produced 9,743 and 25,727 thinking tokens, so waits are long unless thinking is off.
+
 ## 1.24.1 (2026-12-19)
 - Measured gpt-oss 20B on the MacBook Air M2: 20.8 tokens/s (second-run rule: the model was already loaded; 1,671 tokens; `ollama ps` showed 12 GB, 100% GPU, context 65536). The page's estimate was 12.5, about 1.7 times too low, so the page now shows 20.8 (measured) for that machine and model. That makes three machines in a row (Acer 2.3x, desktop 1.6x, M2 1.7x) where the MoE estimate is too low. The speed formula is not changed: a `MOE_EFF` raise from 0.5 to about 0.85 is proposed in `calibration.md` and waits for approval. No recommendation changed.
 
