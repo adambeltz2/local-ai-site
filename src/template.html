@@ -98,6 +98,8 @@ pre.cmd{flex:1 1 240px;margin:0;padding:8px 10px;background:var(--card);border:1
 .cmpwrap{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px}
 .csitem{padding:10px 0;border-bottom:1px solid var(--line)}
 .csitem pre.cmd{margin-bottom:6px}
+.speedtbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+.speedtbl th,.speedtbl td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 table.compare{width:100%;min-width:560px;border-collapse:collapse;font-size:.9rem}
 table.compare th,table.compare td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;position:static}
 table.compare thead th{background:var(--card);position:static}
@@ -269,6 +271,11 @@ details.browse>summary{font-size:1.05rem}
       <li><b>Est. tok/s</b> assumes generation is memory-bandwidth bound: bandwidth divided by the bytes read per token, times 0.6 for real-world efficiency. For mixture-of-experts models only the active parameters count, then the result is halved as a conservative allowance for expert-routing overhead (an assumption, not a measurement). Offloaded layers are billed at system-RAM bandwidth. Prompt processing and your real runtime will differ, and very small models are still optimistic.</li>
       <li><b>Task recommendations</b> walk each task's quality-ranked list (in <code>tasks.json</code>) and pick the highest-ranked model that meets the task's speed target: 30 tok/s for editor autocomplete, 10 for chat, reasoning and documents, 8 for agents, vision and automation. "Higher quality, slower" is a better-ranked model that runs at 3+ tok/s but misses the target. "Faster option" is a lower-ranked model that fits your GPU and is at least 1.5x faster. Models that are not in Ollama are never recommended. The ranking itself is editorial judgment informed by the cited sources, with benchmark numbers quoted only where a source gave one.</li>
     </ul>
+  </details>
+
+  <details id="speedfactors" class="card">
+    <summary>What changes the speed (and what we measured)</summary>
+    <div id="speedfactors-body"></div>
   </details>
 
   <details id="cheatsheet" class="card">
@@ -1146,6 +1153,7 @@ async function loadRemote(){
     Object.keys(CLIENTS).forEach(k => delete CLIENTS[k]); Object.assign(CLIENTS, j.clients);
     if (j.tutorials){ Object.keys(TUTORIALS).forEach(k => delete TUTORIALS[k]); Object.assign(TUTORIALS, j.tutorials); }
     Object.keys(modelById).forEach(k => delete modelById[k]); DATA.models.forEach(m => { modelById[m.id] = m; });
+    renderSpeedFactors();
     state.remote = j.version || true;
   } catch (e) { /* offline or blocked: keep the built-in data */ }
 }
@@ -1168,6 +1176,54 @@ function renderCheatsheet(){
   });
 }
 
+const SPEED_FACTORS = [
+  {t:"Memory speed is the main limit", b:"Each token the model writes needs its active weights read from memory, so speed is roughly memory bandwidth divided by the active size. That is why the same model is faster on a machine with faster memory, and why a model that fits in GPU memory beats one that spills into system RAM.", c:"The machine card shows the bandwidth this page uses. If it looks wrong for your hardware, edit it: every estimate depends on it."},
+  {t:"Mixture-of-experts or dense", b:"A mixture-of-experts (MoE) model reads only a few billion of its parameters for each token, so it runs far faster than a dense model with the same file size. A dense model reads all of itself every time.", c:"The table's Arch column says which kind a model is, and active parameters are listed for MoE models."},
+  {t:"Where the model runs", b:"Fully on the GPU is fastest. If it does not fit, part runs on the CPU from system RAM, and the speed ends up closer to the slow side.", c:"Run ollama ps while the model is loaded and read the PROCESSOR column (for example 100% GPU, or 34%/66% CPU/GPU)."},
+  {t:"Quantization", b:"Fewer bits per weight makes the file smaller and generation faster, at some cost in answer quality. The sizes on this page are for the default Q4-class files.", c:"The tag you pull decides it: ollama list shows the size you actually have."},
+  {t:"The engine and the build", b:"Ollama can use different runners, and the default download on a Mac can be a different build from the PC file. On the MacBook Air measured below, gpt-oss 20B ran on the llamacpp runner and Qwen3.5 9B on mlx. The Mac's Qwen3.5 9B download was 7.6 GB where this page lists 6.6 GB, and it ran faster than the Air's memory bandwidth alone would allow. The reason was not determined.", c:"ollama ps shows the RUNNER column, and ollama list shows the SIZE."},
+  {t:"Context length", b:"A larger context window reserves more memory, and the cache grows as a conversation gets long, which can push a model off the GPU or slow it late in a long chat. Short tests flatter the speed.", c:"ollama ps shows the CONTEXT it loaded with. The Settings line of each recommendation says how to change it."},
+  {t:"Heat, power and other programs", b:"A hot or fanless laptop can slow itself down under long loads, battery or low-power modes cut speed, and a model next to a browser with many tabs can run short of memory and swap. On the fanless MacBook Air measured below, a 21-minute run held the same speed as an 8-minute one even though the laptop got hot.", c:"Plug in, close heavy programs, and watch Activity Monitor (Mac) or Task Manager (Windows) for memory pressure."},
+  {t:"Thinking tokens", b:"Thinking models write a long reasoning section before the answer. That does not change tokens per second, but it changes how long you wait. On the MacBook Air, a plain 200-word question made Qwen3.5 9B write 9,743 and then 25,727 tokens, which took 8 and 21 minutes.", c:"Use a short question for speed tests, and turn thinking off for quick questions where the tool allows it."},
+  {t:"How to measure it fairly", b:"The first answer after loading can include load time. On the Acer, the first prompt generated 9.86 tokens/s and the second 20.87.", c:"Run ollama run <tag> --verbose, ask the same short question twice, and read the eval rate of the second answer (not the prompt eval rate)."}
+];
+
+function renderSpeedFactors(){
+  const box = document.getElementById("speedfactors-body");
+  if (!box) return;
+  box.textContent = "";
+  box.appendChild(el("p", {class:"small", text:"General explanations, not measurements. The measured examples below come from this page's own machines. Estimates are rough planning numbers: see \"How the fit and speed estimates work\"."}));
+  SPEED_FACTORS.forEach(f => {
+    box.appendChild(el("div", {class:"csitem"}, [el("b", {text:f.t}), el("div", {text:f.b}), el("div", {class:"small", text:"How to check: " + f.c})]));
+  });
+  const rows = [];
+  MACHINES.forEach(mc => {
+    Object.keys(mc.measured || {}).forEach(tag => {
+      const m = DATA.models.find(x => x.tag === tag);
+      if (!m || !Number.isFinite(mc.measured[tag])) return;
+      const est = evaluate(Object.assign({}, mc, {measured: {}}), m);
+      if (est.tps == null) return;
+      rows.push({machine: mc.name, model: m.name, est: est.tps, got: mc.measured[tag]});
+    });
+  });
+  if (!rows.length) return;
+  box.appendChild(el("h4", {class:"howto", text:"Estimate versus measured on these machines"}));
+  const tbl = el("table", {class:"speedtbl"});
+  tbl.appendChild(el("thead", {}, [el("tr", {}, ["Machine", "Model", "Estimate (tok/s)", "Measured (tok/s)", "Measured ÷ estimate"].map(h => el("th", {text:h})))]));
+  const tb = el("tbody", {});
+  rows.forEach(r => {
+    const f = n => n >= 10 ? String(Math.round(n)) : n.toFixed(1);
+    tb.appendChild(el("tr", {}, [r.machine, r.model, "~" + f(r.est), f(r.got), (r.got / r.est).toFixed(1) + "×"].map(x => el("td", {text:x}))));
+  });
+  tbl.appendChild(tb);
+  box.appendChild(tbl);
+  const ratios = rows.map(r => r.got / r.est);
+  const lo = Math.min.apply(null, ratios), hi = Math.max.apply(null, ratios);
+  box.appendChild(el("p", {class:"small", text: lo > 1.3
+    ? "On every measured pair so far the real speed was higher than the estimate (" + lo.toFixed(1) + "× to " + hi.toFixed(1) + "×), so treat the estimates as cautious. The formula has not been changed yet: the pairs cover few models and machines, and one Mac run (Qwen3.5 9B) used a different engine (mlx) from the others (llamacpp)."
+    : "Measured speeds range from " + lo.toFixed(1) + "× to " + hi.toFixed(1) + "× the estimate. Where a measurement exists the page shows it instead of the estimate."}));
+}
+
 function renderModelLog(){
   const box = document.getElementById("modellog-body");
   if (!box) return;
@@ -1188,6 +1244,7 @@ function renderModelLog(){
 function init(){
   renderModelLog();
   renderCheatsheet();
+  renderSpeedFactors();
   document.getElementById("sub").textContent = "Free, open-weight models you can run locally. Version " + BUILD.version + " · data last updated " + DATA.updated + (state.remote ? " (newer data loaded from GitHub)" : "") + ".";
   const ageDays = Math.floor((Date.now() - Date.parse(DATA.updated)) / 86400000);
   const stale = document.getElementById("stale");

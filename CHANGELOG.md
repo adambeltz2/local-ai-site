@@ -2,6 +2,10 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.25.0 (2026-12-19)
+- New collapsed panel "What changes the speed (and what we measured)": nine plain-language factors (memory speed, mixture-of-experts vs dense, where the model runs, quantization, the engine and build, context length, heat/power/other programs, thinking tokens, how to measure fairly), each with a "how to check on your machine" line. The factors are general explanations, not sourced measurements, and the panel says so. A table below them is built from the machines' `measured` data (estimate vs measured, with the ratio), so it updates as measurements are added. Its examples are from your own runs: Acer, desktop and MacBook Air M2.
+- No data, ranking or formula changes. Tests: 4 new checks.
+
 ## 1.24.2 (2026-12-19)
 - Measured Qwen3.5 9B on the MacBook Air M2: 19.9 tokens/s (two runs, 19.94 and 19.86; 100% GPU; Ollama's mlx runner). Page estimate was 9.1, about 2.2 times too low, and this is a dense model, so the underestimate is not only a mixture-of-experts effect. Ollama's default Mac tag is 7.6 GB (the page lists the 6.6 GB PC file), and 19.9 tok/s at that size exceeds the M2's 100 GB/s, so the mlx runner likely uses a speed-up the formula does not model. Four measurements on three machines are now all 1.6 to 2.3 times above the estimate. The formula is still not changed; the Mac-vs-PC question needs a dense measurement on a PC first. No recommendation changed.
 - Added a note to Qwen3.5 9B: a 200-word question produced 9,743 and 25,727 thinking tokens, so waits are long unless thinking is off.

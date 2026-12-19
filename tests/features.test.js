@@ -227,6 +227,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   ok(Array.from(cs.querySelectorAll("a")).every(a => /^https:\/\//.test(a.href)), "cheat sheet links are https");
   ok(/third-party guide/.test(cs.textContent) && /From Ollama's docs/.test(cs.textContent), "cheat sheet says whether each row is from the official docs");
 
+  // ---- speed factors guide
+  const sf = t.d.getElementById("speedfactors-body");
+  ok(!!sf && sf.querySelectorAll(".csitem").length === 9, "speed guide has its nine factors");
+  ok(/ollama ps/.test(sf.textContent) && /Thinking tokens/.test(sf.textContent) && /second answer/.test(sf.textContent), "speed guide says how to check and how to measure");
+  ok(sf.querySelectorAll("tbody tr").length === 4, "speed guide lists the four measured pairs, got " + sf.querySelectorAll("tbody tr").length);
+  ok(/higher than the estimate/.test(sf.textContent) && /1\.[67]×|2\.[0-9]×/.test(sf.textContent), "speed guide shows how far the estimates are off");
+
   // ---- model change log
   const mlog = t.d.getElementById("modellog-body");
   ok(!!mlog && /2026-11-06/.test(mlog.textContent) && /Added: Ornith 1\.5 9B/.test(mlog.textContent), "change log lists models added, with dates");
