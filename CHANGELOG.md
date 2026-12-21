@@ -2,6 +2,14 @@
 
 Newest first. Versions are in `VERSION` and shown on the page.
 
+## 1.26.0 (2026-12-21)
+- Refresh. Added Mistral 5 Nano (preview; Mistral AI, released Dec 17): a 95.2B mixture-of-experts model with 6.7B active per token and a 1M context. Ollama's default tag is 53-54 GB, so only the 128 GB desktop can hold it. Listed but not ranked, so no recommendation changed. License marked unverified: it is a modified MIT license with a $1 billion annual-revenue gate according to InfoWorld, and I read it from no maker or Ollama page. Vision is unconfirmed (Ollama's description says image input, its tags page says text only). Ollama support came with v0.40.25 (Dec 19); the Dec 19 note here that it had no tag was true that morning.
+- Correction to 1.24.0: the Muse Glimmer 30B entry is the original model, released Aug 10, 2026 (Ollama's launch post, Hugging Face and Phoronix agree), so its release date is now filled in and confirmed. I had left it open as possibly "Glimmer 1.5". Muse Glimmer 1.5 is a separate model released Dec 18; Ollama v0.40.25 added a muse-glimmer-1.5 entry, but I have not read its page, so it is not added. I also removed my Dec 19 line that said NVIDIA/AMD support needed Ollama 0.40.25: I could not confirm it from a release note. The same entry's fit text now matches the page: only the desktop can run it, not the Air.
+- benchlm.ai Dec 21: Ornith 1.5 397B 63.1 (too big), Flash Next 59.9, Qwen4 35B-A3B 57.6, Inkling 2 Mini 56.2, Qwen3.8 27B 53.5, Bonsai 2 27B 45.6, Muse Glimmer 30B 45.2, Bolt 74B 43.2. Neither Mistral 5 model is ranked there yet.
+- Ollama v0.40.25 (Dec 19): adds NemoChonk (Mistral 5) and muse-glimmer-1.5; headless Linux users can sign in without a browser opening. Releasebot lists no environment variable or install changes, so the cheat sheet is unchanged.
+- Not added: Mistral 5 Flash (422B total, 24B active, about 258 GB at MXFP4 per third-party write-ups; too large for any machine here, and I have not read its Ollama page). Nemotron 3.5 Decision 8B is still waiting on your decision about a Decision category.
+- Model count 68 to 69; tests updated.
+
 ## 1.25.0 (2026-12-19)
 - New collapsed panel "What changes the speed (and what we measured)": nine plain-language factors (memory speed, mixture-of-experts vs dense, where the model runs, quantization, the engine and build, context length, heat/power/other programs, thinking tokens, how to measure fairly), each with a "how to check on your machine" line. The factors are general explanations, not sourced measurements, and the panel says so. A table below them is built from the machines' `measured` data (estimate vs measured, with the ratio), so it updates as measurements are added. Its examples are from your own runs: Acer, desktop and MacBook Air M2.
 - No data, ranking or formula changes. Tests: 4 new checks.
